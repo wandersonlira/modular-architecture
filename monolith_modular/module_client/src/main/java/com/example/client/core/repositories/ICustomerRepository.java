@@ -1,6 +1,6 @@
-package com.example.client.domain.repositories;
+package com.example.client.core.repositories;
 
-import com.example.client.domain.entities.Customer;
+import com.example.client.core.domain.Customer;
 
 public interface ICustomerRepository {
 

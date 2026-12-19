@@ -1,4 +1,4 @@
-package com.example.client.application.dtos;
+package com.example.client.application.mappers;
 
 public record RegisterCustomerUseCaseOutput(
         String name,
@@ -6,5 +6,4 @@ public record RegisterCustomerUseCaseOutput(
         String city,
         String gender,
         String status
-) {
-}
+) {}

@@ -1,7 +1,7 @@
-package com.example.client.domain.domain_services;
+package com.example.client.core.domain_services;
 
-import com.example.client.domain.entities.Customer;
-import com.example.client.domain.value_objects.StatusCustomer;
+import com.example.client.core.domain.Customer;
+import com.example.client.core.value_objects.StatusCustomer;
 
 public class VerifyActivity {
     public void isActiveForOrder(Customer customer) {

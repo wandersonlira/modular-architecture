@@ -1,30 +1,29 @@
 package com.example.client.application.usecases;
 
 
-import com.example.client.Gateway.ICustomerGateway;
-import com.example.client.application.dtos.RegisterCustomerUseCaseInput;
-import com.example.client.application.dtos.RegisterCustomerUseCaseOutput;
-import com.example.client.application.ports.IRegisterCustomerUseCase;
-import com.example.client.domain.entities.Customer;
-import com.example.client.domain.value_objects.Email;
-import com.example.client.domain.value_objects.Gender;
+import com.example.client.application.abstractions.data.IAbstractionData;
+import com.example.client.application.mappers.RegisterCustomerUseCaseInput;
+import com.example.client.application.mappers.RegisterCustomerUseCaseOutput;
+import com.example.client.application.contracts.IRegisterCustomerUseCase;
+import com.example.client.core.domain.Customer;
+import com.example.client.core.value_objects.Email;
+import com.example.client.core.value_objects.Gender;
 
 
-public class RegisterCustomerUseCase  implements IRegisterCustomerUseCase {
-private final ICustomerGateway customerGateway;
+final class RegisterCustomerUseCase implements IRegisterCustomerUseCase {
+private final IAbstractionData customerRepository;
 
-
-    public RegisterCustomerUseCase(ICustomerGateway customerGateway) {
-        this.customerGateway = customerGateway;
+    RegisterCustomerUseCase(IAbstractionData customerRepository) {
+        this.customerRepository = customerRepository;
     }
 
 
     @Override
     public RegisterCustomerUseCaseOutput toExecute(RegisterCustomerUseCaseInput input) {
-        Email email = new Email("wandersonlira@mv.com.br");
+        Email email = new Email("wandersonlira@lira.com.br");
         Customer customer = new Customer(input.name(), Gender.valueOf(input.gender()), email, input.city());
 //        customer.activateCustomer();
-        Customer saved = customerGateway.saveCustomer(customer);
+        Customer saved = this.customerRepository.save(customer);
         return new RegisterCustomerUseCaseOutput(saved.getName(), saved.getEmail(), saved.getCity(), saved.getSex().name(), saved.getStatusCustomer().toString());
     }
 
@@ -33,5 +32,4 @@ private final ICustomerGateway customerGateway;
         return "Hello Word: Client registered \n" +
                 customer.toString();
     }
-
 }

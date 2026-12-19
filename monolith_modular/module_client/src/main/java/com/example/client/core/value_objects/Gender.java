@@ -1,4 +1,4 @@
-package com.example.client.domain.value_objects;
+package com.example.client.core.value_objects;
 
 public enum Gender {
     MAN,
