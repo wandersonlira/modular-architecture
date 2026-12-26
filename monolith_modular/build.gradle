@@ -1,41 +1,32 @@
 plugins {
-    id 'org.springframework.boot' version '4.0.2'
-    id 'io.spring.dependency-management' version '1.1.7'
+    id 'org.springframework.boot' version '4.0.2' apply false
+    id 'io.spring.dependency-management' version '1.1.7' apply false
 }
 
-//subprojects {
 allprojects {
-
     group = 'com.example'
-    version = '0.0.1-SNAPSHOT'
+}
 
-    apply plugin: 'java-library'
-
-//    java {
-//        toolchain {
-//            languageVersion = JavaLanguageVersion.of(21)
-//        }
-//    }
-//
-//    repositories {
-//        mavenCentral()
-//    }
-//
-//    tasks.withType(Test).tap {
-//        configureEach {
-//            useJUnitPlatform()
-//        }
-//    }
-//
-//    tasks.withType(JavaCompile).configureEach {
-//        options.incremental = true
-//    }
-
-//    tasks.register('gerarArquivo') {
-//        inputs.file("entrada.txt")
-//        outputs.file("saida.txt")
-//
-//        doLast {
-//            // lógica determinística
-//        }
+subprojects { subproject ->
+    subproject.pluginManager.withPlugin('java') {
+        subproject.java {
+            toolchain {
+                languageVersion = JavaLanguageVersion.of(21)
+            }
+        }
     }
+
+    subproject.tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+    }
+}
+
+configure([project(':module_client'), project(':module_order')]) { subproject ->
+    subproject.pluginManager.withPlugin('java-library') {
+        subproject.dependencies {
+            implementation platform('org.springframework.boot:spring-boot-dependencies:4.0.2')
+            implementation 'org.springframework:spring-web'
+            implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+        }
+    }
+}
